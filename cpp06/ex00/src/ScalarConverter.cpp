@@ -9,7 +9,10 @@ ScalarConverter& ScalarConverter::operator=(const ScalarConverter& other){}
 ScalarConverter::~ScalarConverter(){};
 
 void	ScalarConverter::convert(std::string_view literal){
-	type_e type{};
+	type_e type{defType(literal)};
+	std::size_t pos{};
+
+
 
 	switch (type){
 		case CHAR_T:
@@ -22,22 +25,38 @@ void	ScalarConverter::convert(std::string_view literal){
 
 // helpers:
 
-void ScalarConverter::print_char(std::string_view literal){
-	try{
-		std::cout
+type_e defType(std::string_view literal){
+	size_t len{};
+	std::size_t pos{}
+
+	if (literal == "nanf" || literal == "+inff" || literal == "-inff" || literal == "nan" || literal = "+inf" || literal = "-inf")
+	switch (len){
+
 	}
 
 }
-void ScalarConverter::print_int(std::string_view literal){
+
+void ScalarConverter::printChar(std::string_view literal){
+	// try{
+	// 	std::cout
+	// }
 
 }
-void ScalarConverter::print_double(std::string_view literal){
+
+void ScalarConverter::printInt(std::string_view literal){
 
 }
-void ScalarConverter::print_pseudo(std::string_view literal){
+
+void ScalarConverter::printFloat(std::string_view literal){
+
+}
+void ScalarConverter::printDouble(std::string_view literal){
+
+}
+void ScalarConverter::printPseudo(std::string_view literal){
 
 }
 
-void ScalarConverter::print_unknown(std::string_view literal){
+void ScalarConverter::printUnknown(std::string_view literal){
 
 }

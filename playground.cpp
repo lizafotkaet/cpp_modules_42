@@ -1,21 +1,53 @@
 #include <iostream>
-#include <vector>
-#include <algorithm>
-using namespace std;
 
-int main(){
-	  std::vector<int> v = {1,2,3,4,5,6,7,8,9};
-
-	for (int b : v){
-		cout << b << " ";
+template <typename T>
+class Auto_ptr1
+{
+	T* m_ptr {};
+public:
+	// Pass in a pointer to "own" via the constructor
+	Auto_ptr1(T* ptr=nullptr)
+		:m_ptr(ptr)
+	{
 	}
 
-	cout << "\n";
-
-	  swap(v[0], v[3]);
-	for (int b : v){
-		cout << b << " ";
+	// The destructor will make sure it gets deallocated
+	~Auto_ptr1()
+	{
+		delete m_ptr;
 	}
-	cout << "\n";
-	  return 0;
-}
+
+	// Overload dereference and operator-> so we can use Auto_ptr1 like m_ptr.
+	T& operator*() const { return *m_ptr; }
+	T* operator->() const { return m_ptr; }
+	// T& operator=(const T& other) const {
+	// 	if (this != &other){
+	// 		m_ptr = other.m_ptr;
+	// 	}
+	// 	return *this;
+	// }
+};
+
+// A sample class to prove the above works
+class Resource
+{
+public:
+    Resource() { std::cout << "Resource acquired\n"; }
+    ~Resource() { std::cout << "Resource destroyed\n"; }
+};
+
+int main()
+{
+	Auto_ptr1<int> res(new int()); // Note the allocation of memory here
+
+        // ... but no explicit delete needed
+	*res = 4;
+
+	std::cout << *res << '\n';
+
+
+	// Also note that we use <Resource>, not <Resource*>
+        // This is because we've defined m_ptr to have type T* (not T)
+
+	return 0;
+} // res goes out of scope here, and destroys the allocated Resource for us

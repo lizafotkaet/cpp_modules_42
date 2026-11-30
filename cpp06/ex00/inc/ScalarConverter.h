@@ -24,7 +24,7 @@ enum type_e{
 	FLOAT_T,
 	DOUBLE_T,
 	PSEUDO_T,
-	UNKNOWN_T
+	GARBAGE_T
 };
 
 class ScalarConverter{
@@ -32,17 +32,18 @@ class ScalarConverter{
 		ScalarConverter() = delete;
 		ScalarConverter(const ScalarConverter& other) = delete;
 		ScalarConverter& operator=(const ScalarConverter& other) = delete;
-		~ScalarConverter();
+		~ScalarConverter() = delete;
 
-		static void	convert(std::string_view literal);
+		static void		convert(std::string_view literal);
 	
 		
 	private :
 		// helpers:
-		static void print_char(std::string_view literal);
-		static void print_int(std::string_view literal);
-		static void print_double(std::string_view literal);
-		static void print_pseudo(std::string_view literal);
-		static void print_unknown(std::string_view literal);
-
+		static type_e	defType(std::string_view literal);
+		static void		printChar(std::string_view literal);
+		static void		printInt(std::string_view literal);
+		static void		printFloat(std::string_view literal);
+		static void		printDouble(std::string_view literal);
+		static void		printPseudo(std::string_view literal);
+		static void		printUnknown(std::string_view literal);
 };
