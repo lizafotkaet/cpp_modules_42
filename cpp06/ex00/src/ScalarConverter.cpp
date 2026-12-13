@@ -19,18 +19,21 @@ void	ScalarConverter::convert(std::string_view literal){
 		case INT_T:
 		case FLOAT_T:
 		case DOUBLE_T:
-		case UNKNOWN_T:
+		case PSEUDO_T:
 	}
 }
 
 // helpers:
 
-type_e defType(std::string_view literal){
+type_e ScalarConverter::defType(std::string_view literal){
 	size_t len{};
-	std::size_t pos{}
+	std::size_t pos{};
 
-	if (literal == "nanf" || literal == "+inff" || literal == "-inff" || literal == "nan" || literal = "+inf" || literal = "-inf")
+	if (literal == "nanf" || literal == "+inff" || literal == "-inff" || literal == "nan" || literal = "+inf" || literal = "-inf"){
+		return PSEUDO_T;
+	}
 	switch (len){
+
 
 	}
 
