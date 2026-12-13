@@ -38,12 +38,11 @@ class ScalarConverter{
 	
 		
 	private :
-		// helpers:
+		// helperssssssssss:
 		static type_e	defType(std::string_view literal);
-		static void		printChar(std::string_view literal);
-		static void		printInt(std::string_view literal);
-		static void		printFloat(std::string_view literal);
-		static void		printDouble(std::string_view literal);
+		static void		printChar(std::string& literal);
+		static void		printInt(std::string& literal);
+		static void		printFloat(std::string& literal);
+		static void		printDouble(std::string& literal);
 		static void		printPseudo(std::string_view literal);
-		static void		printUnknown(std::string_view literal);
 };

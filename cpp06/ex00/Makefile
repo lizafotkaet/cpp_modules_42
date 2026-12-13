@@ -1,7 +1,7 @@
 NAME = ./Converter
 
 CXX = c++
-CXXFLAGS = -Wall -Wextra -Werror -std=c++17
+CXXFLAGS = -Wall -Wextra -std=c++17
 
 SRCDIR = src
 INCDIR = inc
