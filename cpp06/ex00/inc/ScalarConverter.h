@@ -34,15 +34,20 @@ class ScalarConverter{
 		ScalarConverter& operator=(const ScalarConverter& other) = delete;
 		~ScalarConverter() = delete;
 
-		static void		convert(std::string_view literal);
+		static void		convert(std::string& literal);
 	
 		
 	private :
 		// helperssssssssss:
-		static type_e	defType(std::string_view literal);
+		static type_e	defType(std::string& literal);
 		static void		printChar(std::string& literal);
 		static void		printInt(std::string& literal);
 		static void		printFloat(std::string& literal);
 		static void		printDouble(std::string& literal);
-		static void		printPseudo(std::string_view literal);
+		static void		printPseudo(std::string& literal);
 };
+
+// helpersssssssss
+
+bool	isFloat(std::string& literal);
+bool	isDouble(std::string& literal);

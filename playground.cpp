@@ -34,20 +34,33 @@ class Resource
 public:
     Resource() { std::cout << "Resource acquired\n"; }
     ~Resource() { std::cout << "Resource destroyed\n"; }
+	void sayHi(){
+		std::cout << "Hello\n";
+	}
 };
+
+void	someFunction(){
+	Auto_ptr1<Resource> ptr(new Resource());
+
+	int x;
+	std::cout << "Enter an integer: ";
+	std::cin >> x;
+
+	if (x == 0){
+		return ;
+	}
+
+	ptr->sayHi();
+}
 
 int main()
 {
-	Auto_ptr1<int> res(new int()); // Note the allocation of memory here
-
+	someFunction();
         // ... but no explicit delete needed
-	*res = 4;
-
-	std::cout << *res << '\n';
-
 
 	// Also note that we use <Resource>, not <Resource*>
         // This is because we've defined m_ptr to have type T* (not T)
+	std::cout << "End of scope\n";
 
 	return 0;
 } // res goes out of scope here, and destroys the allocated Resource for us

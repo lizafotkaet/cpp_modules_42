@@ -8,15 +8,16 @@
 
 // ScalarConverter::~ScalarConverter(){};
 
-void	ScalarConverter::convert(std::string_view literal){
+void	ScalarConverter::convert(std::string& literal){
 	type_e type{defType(literal)};
 	std::size_t pos{};
 
-
-
 	switch (type){
 		case CHAR_T:
+			char c{literal[0]};
+			break ;
 		case INT_T:
+			int num{static_cast<int>(literal)};
 		case FLOAT_T:
 		case DOUBLE_T:
 		case PSEUDO_T:
@@ -29,13 +30,17 @@ type_e ScalarConverter::defType(std::string_view literal){
 	size_t len{};
 	std::size_t pos{};
 
-	if (literal == "nanf" || literal == "+inff" || literal == "-inff" || literal == "nan" || literal = "+inf" || literal = "-inf"){
+	if (literal == "nanf" || literal == "+inff" || literal == "-inff" || 
+			literal == "nan" || literal = "+inf" || literal = "-inf"){
 		return PSEUDO_T;
 	}
-	else if (literal.length() == 1 && isdigit(literal[0])){
+	else if (literal.length() == 1 && isalpha(literal[0])){
 		return CHAR_T;
 	}
-	else if ()
+	else if (isFloat){
+		return FLOAT_T;
+	}
+	else
 
 }
 
@@ -123,3 +128,14 @@ void ScalarConverter::printPseudo(std::string_view literal){
 	}
 }
 
+// ----------------------- helpers --------------------
+
+bool	isFloat(std::string& literal){
+		for ()
+		if (literal.ends_with('f'))
+
+}
+
+bool	isDouble(std::string& literal){
+
+}
